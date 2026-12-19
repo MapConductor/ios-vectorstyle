@@ -99,7 +99,7 @@ indirect public enum StyleSelector : Swift::Sendable {
   final public func propertyText(_ key: Swift::String, _ value: Swift::String)
   @objc deinit
 }
-public struct VectorStyle : MapConductorCore::MapViewStyle {
+public struct VectorStyle : MapConductorFoundation::MapViewStyle {
   public let document: MapConductorVectorStyle::VectorStyleSource
   public let rules: MapConductorVectorStyle::StyleRules
   public let rasteriser: (any MapConductorVectorStyle::VectorStyleRasteriser)?
@@ -109,7 +109,7 @@ public struct VectorStyle : MapConductorCore::MapViewStyle {
   public var key: Swift::String {
     get
   }
-  public func install(host: any MapConductorCore::MapStyleHost) -> MapConductorCore::MapStyleInstallation
+  public func install(host: any MapConductorFoundation::MapStyleHost) -> MapConductorFoundation::MapStyleInstallation
 }
 extension MapConductorVectorStyle::UnsupportedPolicy : Swift::Equatable {
   public static func == (a: MapConductorVectorStyle::UnsupportedPolicy, b: MapConductorVectorStyle::UnsupportedPolicy) -> Swift::Bool
@@ -123,7 +123,7 @@ public enum VectorStyleRules {
 }
 public struct CompiledStyle : Swift::Sendable {
   public let styleJSON: Swift::String
-  public let mutations: [MapConductorCore::StyleMutation]
+  public let mutations: [MapConductorFoundation::StyleMutation]
   public let affects: MapConductorVectorStyle::StyleAffects
   public let patchable: Swift::Bool
   public let diagnostics: [Swift::String]
@@ -172,7 +172,7 @@ public enum UnsupportedPolicy : Swift::Sendable {
   }
 }
 public protocol VectorStyleRasteriser : AnyObject {
-  func install(host: any MapConductorCore::MapStyleHost, styleJSON: Swift::String, affects: MapConductorVectorStyle::StyleAffects) -> any MapConductorVectorStyle::VectorStyleRasterisation
+  func install(host: any MapConductorFoundation::MapStyleHost, styleJSON: Swift::String, affects: MapConductorVectorStyle::StyleAffects) -> any MapConductorVectorStyle::VectorStyleRasterisation
 }
 public protocol VectorStyleRasterisation : AnyObject {
   func restyle(styleJSON: Swift::String, affects: MapConductorVectorStyle::StyleAffects)
